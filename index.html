@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Arms Maiden</title>
+<style>
+html,body{margin:0;height:100%;background:#15171b;overflow:hidden;color:#fff;font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+.cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#15171b;text-align:center;padding:24px}
+.cover h1{margin:0;font-size:34px;letter-spacing:2px}.cover p{margin:0;color:#a7aebb;font-size:16px;line-height:1.6}
+#line{width:min(420px,70vw);height:8px;background:#353b46}#bar{height:100%;width:0;background:#ffd21f}
+#start{display:none;border:0;background:#ffd21f;color:#15171b;font:700 20px inherit;padding:16px 44px;cursor:pointer}
+#turn{display:none;z-index:3}
+@media (orientation:portrait) and (pointer:coarse){#turn{display:flex}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1"></canvas>
+<div class="cover" id="load"><h1>암즈메이든</h1><div id="line"><div id="bar"></div></div><p id="msg">불러오는 중이에요. 처음에는 조금 걸려요.</p><button id="start">시작하기</button></div>
+<div class="cover" id="turn"><h1>가로로 돌려 주세요</h1><p>이 게임은 가로 화면이에요.<br>휴대폰의 화면 회전 잠금이 켜져 있으면 꺼 주세요.</p></div>
+<script src="Build/8ae27a7f131ed454e8fae0efaaba4357.loader.js"></script>
+<script>
+var c=document.getElementById('c'),bar=document.getElementById('bar'),msg=document.getElementById('msg'),load=document.getElementById('load'),start=document.getElementById('start'),phone=matchMedia('(pointer:coarse)').matches;
+var cfg={dataUrl:'Build/63870bef714bb27599a2ff95117ddcbf.data.unityweb',frameworkUrl:'Build/d2dc658095caebc5bd52b5b0d30a9f37.framework.js.unityweb',codeUrl:'Build/dc95a0fe725c460c610dbdeef2c307c5.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:'chiiraigames',productName:'Arms Maiden',productVersion:'0.0.1'};
+// 휴대폰은 화면 픽셀이 너무 많으면 느려져서 2배까지만
+cfg.devicePixelRatio=Math.min(window.devicePixelRatio||1,2);
+createUnityInstance(c,cfg,function(p){bar.style.width=(p*100)+'%'}).then(function(){
+  document.getElementById('line').style.display='none';
+  if(!phone){load.style.display='none';return}
+  // 전체 화면과 가로 고정은 손으로 눌러야 켤 수 있다. 안 되는 기기에서는 그냥 시작한다
+  msg.textContent='누르면 전체 화면으로 시작해요.';start.style.display='block';
+  start.onclick=function(){load.style.display='none';var d=document.documentElement;try{var f=d.requestFullscreen&&d.requestFullscreen();if(f)f.then(function(){return screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')}).catch(function(){})}catch(e){}};
+}).catch(function(e){msg.textContent='시작하지 못했어요: '+e});
+</script>
+</body>
+</html>
