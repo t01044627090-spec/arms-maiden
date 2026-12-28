@@ -22,12 +22,12 @@ input{-webkit-user-select:text;user-select:text;touch-action:auto}
 <canvas id="c" tabindex="-1"></canvas>
 <div class="cover" id="load"><h1>암즈메이든</h1><div id="line"><div id="bar"></div></div><p id="msg">불러오는 중이에요. 처음에는 조금 걸려요.</p><button id="start">시작하기</button></div>
 <div class="cover" id="turn"><h1>가로로 돌려 주세요</h1><p>이 게임은 가로 화면이에요.<br>휴대폰의 화면 회전 잠금이 켜져 있으면 꺼 주세요.</p></div>
-<script src="Build/9acf30357e1f875a2d59a63ca3b640d7.loader.js"></script>
+<script src="Build/bc8b1e4b6162fdee6c22ed701a188572.loader.js"></script>
 <script>
 var c=document.getElementById('c'),bar=document.getElementById('bar'),msg=document.getElementById('msg'),load=document.getElementById('load'),start=document.getElementById('start'),phone=matchMedia('(pointer:coarse)').matches;
-var cfg={dataUrl:'Build/5f535443da3c883400161154c2397cb2.data.unityweb',frameworkUrl:'Build/e6af2458e746c54fae93944e890d0a80.framework.js.unityweb',codeUrl:'Build/44fd1401d7852e4dca4f7af768a9249b.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:'chiiraigames',productName:'Arms Maiden',productVersion:'0.0.1'};
-// 휴대폰은 화면 픽셀이 너무 많으면 느려져서 2배까지만
-cfg.devicePixelRatio=Math.min(window.devicePixelRatio||1,2);
+var cfg={dataUrl:'Build/b1b0b13d4c6c34476acef5fc92752931.data.unityweb',frameworkUrl:'Build/22a5ff855372ab0acf901e7a2260c4ae.framework.js.unityweb',codeUrl:'Build/ee2f16362c49a8827cad90c32ba9b342.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:'chiiraigames',productName:'Arms Maiden',productVersion:'0.0.1'};
+// 휴대폰은 화면 픽셀이 너무 많으면 느려져서 2.5배까지만
+cfg.devicePixelRatio=Math.max(1,Math.min(window.devicePixelRatio||1,phone?2.5:3));
 createUnityInstance(c,cfg,function(p){bar.style.width=(p*100)+'%'}).then(function(){
   document.getElementById('line').style.display='none';
   if(!phone){load.style.display='none';return}
